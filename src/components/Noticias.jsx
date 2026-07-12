@@ -1,17 +1,28 @@
-import React from "react";
+import React, { useState } from "react";
+import ModalSumate from "./ModalSumate";
 export default function Noticias() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalTitulo, setModalTitulo] = useState("Quiero Sumarme");
+
+  const abrirModal = (titulo) => {
+    setModalTitulo(titulo);
+    setModalOpen(true);
+  };
+
   return (
-    <section id="noticias" className="py-20 bg-background">
-      <div className="container mx-auto">
-        <div className="grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-7">
-            <div className="flex items-end justify-between mb-8 flex-wrap gap-4">
+    <>
+      <ModalSumate isOpen={modalOpen} onClose={() => setModalOpen(false)} titulo={modalTitulo} />
+      <section id="noticias" className="overflow-x-clip bg-background py-12 sm:py-20">
+      <div className="container mx-auto px-4 sm:px-8">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="min-w-0 lg:col-span-7">
+            <div className="flex flex-wrap items-start justify-between gap-4 sm:items-end mb-6 sm:mb-8">
               <div>
-                <div className="text-xs font-bold tracking-[0.25em] text-primary mb-2">
+                <div className="text-[10px] font-bold tracking-widest text-primary mb-2">
                   ÚLTIMAS NOTICIAS
                 </div>
-                <h3 className="font-display text-3xl md:text-4xl">
-                  REDES SOCIALES <span className="text-primary">Y NOTICIAS</span>
+                <h3 className="font-display text-2xl sm:text-3xl md:text-4xl">
+                  NOTICIAS <span className="text-primary">Y ACTUALIDAD</span>
                 </h3>
               </div>
               <a
@@ -37,11 +48,11 @@ export default function Noticias() {
                 </svg>
               </a>
             </div>
-            <div className="grid sm:grid-cols-3 gap-5">
-              <div className="rounded-lg border bg-card text-card-foreground shadow-sm overflow-hidden border-border shadow-card transition-smooth hover:shadow-elegant hover:-translate-y-1 group">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 sm:gap-5">
+              <article className="min-w-0 rounded-lg border bg-card text-card-foreground shadow-card transition-smooth hover:-translate-y-1 hover:shadow-elegant overflow-hidden border-border group">
                 <div className="aspect-video overflow-hidden bg-muted">
                   <img
-                    src="./assets/news-1-CoYsveSB.webp"
+                    src="/assets/news-1-CoYsveSB.webp"
                     alt="Perla Espinoza presentó su plan de gobierno 2026 – 2031"
                     loading="lazy"
                     decoding="async"
@@ -79,11 +90,11 @@ export default function Noticias() {
                     orden, progreso y oportunidades.
                   </p>
                 </div>
-              </div>
-              <div className="rounded-lg border bg-card text-card-foreground shadow-sm overflow-hidden border-border shadow-card transition-smooth hover:shadow-elegant hover:-translate-y-1 group">
+              </article>
+              <article className="min-w-0 rounded-lg border bg-card text-card-foreground shadow-card transition-smooth hover:-translate-y-1 hover:shadow-elegant overflow-hidden border-border group">
                 <div className="aspect-video overflow-hidden bg-muted">
                   <img
-                    src="./assets/news-2-BwzteDLR.webp"
+                    src="/assets/news-2-BwzteDLR.webp"
                     alt="Recorridos por La Molina: escuchando a nuestra gente"
                     loading="lazy"
                     decoding="async"
@@ -121,11 +132,11 @@ export default function Noticias() {
                     construir soluciones reales.
                   </p>
                 </div>
-              </div>
-              <div className="rounded-lg border bg-card text-card-foreground shadow-sm overflow-hidden border-border shadow-card transition-smooth hover:shadow-elegant hover:-translate-y-1 group">
+              </article>
+              <article className="min-w-0 rounded-lg border bg-card text-card-foreground shadow-card transition-smooth hover:-translate-y-1 hover:shadow-elegant overflow-hidden border-border group">
                 <div className="aspect-video overflow-hidden bg-muted">
                   <img
-                    src="./assets/news-3-CQNhgV_-.webp"
+                    src="/assets/news-3-CQNhgV_-.webp"
                     alt="Movimiento Molinense: trabajando por un mejor futuro"
                     loading="lazy"
                     decoding="async"
@@ -163,20 +174,20 @@ export default function Noticias() {
                     un país mejor para sus hijos.
                   </p>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
-          <div id="unete" className="lg:col-span-5">
-            <div className="relative h-full rounded-2xl bg-gradient-cta p-8 text-white overflow-hidden shadow-elegant">
+          <div id="unete" className="min-w-0 lg:col-span-5">
+            <div className="relative w-full overflow-hidden rounded-2xl bg-gradient-cta p-5 text-white shadow-elegant sm:p-8">
               <div className="absolute -right-10 -bottom-10 w-60 h-60 rounded-full bg-white/10 blur-2xl"></div>
               <div className="relative">
-                <div className="text-xs font-bold tracking-[0.25em] text-white/90 mb-3">
+                <div className="text-[10px] font-bold tracking-wider text-white/90 mb-3 truncate">
                   La Molina NECESITA DECISIONES FIRMES.
                 </div>
-                <h3 className="font-display text-4xl md:text-5xl leading-tight mb-8">
+                <h3 className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight mb-6">
                   SÚMATE AL <br /> CAMBIO.
                 </h3>
-                <div className="grid grid-cols-3 gap-4 mb-8 text-center">
+                <div className="mb-6 grid grid-cols-3 gap-2 text-center sm:mb-8 sm:gap-4">
                   <div>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -188,16 +199,16 @@ export default function Noticias() {
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="lucide lucide-user-plus w-8 h-8 mx-auto mb-2"
+                      className="lucide lucide-user-plus mx-auto mb-2 h-7 w-7 sm:h-8 sm:w-8"
                     >
                       <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
                       <circle cx="9" cy="7" r="4"></circle>
                       <line x1="19" x2="19" y1="8" y2="14"></line>
                       <line x1="22" x2="16" y1="11" y2="11"></line>
                     </svg>
-                    <div className="text-[11px] font-black tracking-wider">
-                      SÉ VOLUNTARIO
-                    </div>
+                      <div className="text-[10px] sm:text-[11px] leading-tight sm:leading-normal font-black tracking-wide sm:tracking-wider">
+                        SÉ <br /> VOLUNTARIO
+                      </div>
                     <div className="text-[10px] text-white/80 mt-1">
                       Únete al equipo
                     </div>
@@ -213,7 +224,7 @@ export default function Noticias() {
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="lucide lucide-share2 w-8 h-8 mx-auto mb-2"
+                      className="lucide lucide-share2 mx-auto mb-2 h-7 w-7 sm:h-8 sm:w-8"
                     >
                       <circle cx="18" cy="5" r="3"></circle>
                       <circle cx="6" cy="12" r="3"></circle>
@@ -221,9 +232,9 @@ export default function Noticias() {
                       <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
                       <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
                     </svg>
-                    <div className="text-[11px] font-black tracking-wider">
-                      COMPARTE EL MENSAJE
-                    </div>
+                      <div className="text-[10px] sm:text-[11px] leading-tight sm:leading-normal font-black tracking-wide sm:tracking-wider mt-1 sm:mt-0">
+                        COMPARTE <br /> EL MENSAJE
+                      </div>
                     <div className="text-[10px] text-white/80 mt-1">
                       Ayúdanos a crecer
                     </div>
@@ -239,13 +250,13 @@ export default function Noticias() {
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="lucide lucide-heart w-8 h-8 mx-auto mb-2"
+                      className="lucide lucide-heart mx-auto mb-2 h-7 w-7 sm:h-8 sm:w-8"
                     >
                       <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
                     </svg>
-                    <div className="text-[11px] font-black tracking-wider">
-                      DEFIENDE EL FUTURO
-                    </div>
+                      <div className="text-[10px] sm:text-[11px] leading-tight sm:leading-normal font-black tracking-wide sm:tracking-wider mt-1 sm:mt-0">
+                        DEFIENDE EL <br /> FUTURO
+                      </div>
                     <div className="text-[10px] text-white/80 mt-1">
                       Juntos lo lograremos
                     </div>
@@ -253,37 +264,18 @@ export default function Noticias() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-bold uppercase tracking-wide ring-offset-background transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-secondary text-white hover:bg-secondary/85 border border-white/10 h-14 rounded-md px-8 text-base w-full"
+                    className="inline-flex items-center justify-center gap-2 font-bold uppercase tracking-wide transition-smooth bg-primary text-primary-foreground hover:bg-primary-deep h-14 rounded-md px-8 text-base w-full"
                     type="button"
-                    aria-haspopup="dialog"
-                    aria-expanded="false"
-                    aria-controls="radix-:rg:"
-                    data-state="closed"
+                    onClick={() => abrirModal("Quiero Sumarme")}
                   >
                     QUIERO SUMARME
                   </button>
                   <button
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-bold uppercase tracking-wide ring-offset-background transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 h-14 rounded-md px-8 text-base w-full bg-white text-secondary hover:bg-white/90"
+                    className="inline-flex items-center justify-center gap-2 font-bold uppercase tracking-wide transition-smooth h-14 rounded-md px-8 text-base w-full bg-primary text-primary-foreground hover:bg-primary-deep"
                     type="button"
-                    aria-haspopup="dialog"
-                    aria-expanded="false"
-                    aria-controls="radix-:rj:"
-                    data-state="closed"
+                    onClick={() => abrirModal("Donar a la Campaña")}
                   >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="lucide lucide-heart fill-current"
-                    >
-                      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-                    </svg>{" "}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-heart fill-current"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>{" "}
                     DONAR
                   </button>
                 </div>
@@ -291,14 +283,14 @@ export default function Noticias() {
             </div>
           </div>
         </div>
-        <div className="mt-20 pt-16 border-t border-border">
+        <div className="mt-14 border-t border-border pt-12 sm:mt-20 sm:pt-16">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
             <div>
-              <div className="text-xs font-bold tracking-[0.25em] text-primary mb-2">
-                ACTIVIDADES OFICIALES
+              <div className="text-[10px] font-bold tracking-widest text-primary mb-2">
+                REVISTA OFICIAL DE MOVIMIENTO MOLINENSE
               </div>
               <h3 className="font-display text-3xl md:text-4xl">
-                VOCES <span className="text-primary">MOLINENSES</span>
+                VOCES <span className="text-secondary">MOLINENSES</span>
               </h3>
               <p className="text-sm md:text-base text-muted-foreground mt-3 max-w-2xl">
                 Nuestras actividades oficiales donde podrás conocer todo lo que sucede
@@ -310,7 +302,7 @@ export default function Noticias() {
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-bold uppercase tracking-wide ring-offset-background transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary-deep h-14 rounded-md px-8 text-base"
+              className="inline-flex items-center justify-center gap-2 font-bold uppercase tracking-wide transition-smooth bg-primary text-primary-foreground hover:bg-primary-deep h-12 sm:h-14 rounded-md px-5 sm:px-8 text-sm sm:text-base shrink-0"
             >
               Ver todas las ediciones{" "}
               <svg
@@ -339,7 +331,7 @@ export default function Noticias() {
             >
               <div className="aspect-[729/1024] rounded-lg overflow-hidden shadow-card bg-muted ring-1 ring-border group-hover:ring-primary group-hover:shadow-elegant transition-smooth">
                 <img
-                  src="./assets/voces-molinenses-edicion-1.webp"
+                  src="/assets/voces-molinenses-edicion-1.webp"
                   alt="Revista Voces Naranjas N° 18 — Agosto 2025"
                   loading="lazy"
                   decoding="async"
@@ -363,7 +355,7 @@ export default function Noticias() {
             >
               <div className="aspect-[729/1024] rounded-lg overflow-hidden shadow-card bg-muted ring-1 ring-border group-hover:ring-primary group-hover:shadow-elegant transition-smooth">
                 <img
-                  src="./assets/voces-molinenses-edicion-2.webp"
+                  src="/assets/voces-molinenses-edicion-2.webp"
                   alt="Revista Voces Naranjas N° 17 — Junio 2025"
                   loading="lazy"
                   decoding="async"
@@ -387,7 +379,7 @@ export default function Noticias() {
             >
               <div className="aspect-[729/1024] rounded-lg overflow-hidden shadow-card bg-muted ring-1 ring-border group-hover:ring-primary group-hover:shadow-elegant transition-smooth">
                 <img
-                  src="./assets/voces-molinenses-edicion-3.webp"
+                  src="/assets/voces-molinenses-edicion-3.webp"
                   alt="Revista Voces Naranjas N° 16 — Abril 2025"
                   loading="lazy"
                   decoding="async"
@@ -411,7 +403,7 @@ export default function Noticias() {
             >
               <div className="aspect-[729/1024] rounded-lg overflow-hidden shadow-card bg-muted ring-1 ring-border group-hover:ring-primary group-hover:shadow-elegant transition-smooth">
                 <img
-                  src="./assets/voces-molinenses-edicion-4.webp"
+                  src="/assets/voces-molinenses-edicion-4.webp"
                   alt="Revista Voces Naranjas N° 15 — Marzo 2025"
                   loading="lazy"
                   decoding="async"
@@ -435,7 +427,7 @@ export default function Noticias() {
             >
               <div className="aspect-[729/1024] rounded-lg overflow-hidden shadow-card bg-muted ring-1 ring-border group-hover:ring-primary group-hover:shadow-elegant transition-smooth">
                 <img
-                  src="./assets/voces-molinenses-edicion-5.webp"
+                  src="/assets/voces-molinenses-edicion-5.webp"
                   alt="Revista Voces Naranjas N° 14 — Enero 2025"
                   loading="lazy"
                   decoding="async"
@@ -459,7 +451,7 @@ export default function Noticias() {
             >
               <div className="aspect-[729/1024] rounded-lg overflow-hidden shadow-card bg-muted ring-1 ring-border group-hover:ring-primary group-hover:shadow-elegant transition-smooth">
                 <img
-                  src="./assets/voces-molinenses-edicion-6.webp"
+                  src="/assets/voces-molinenses-edicion-6.webp"
                   alt="Revista Voces Naranjas N° 13 — Diciembre 2024"
                   loading="lazy"
                   decoding="async"
@@ -479,13 +471,13 @@ export default function Noticias() {
             </a>
           </div>
         </div>
-        <div className="mt-20 pt-16 border-t border-border">
+          <div className="mt-14 border-t border-border pt-12 sm:mt-20 sm:pt-16">
           <div className="text-center mb-12">
-            <div className="text-xs font-bold tracking-[0.25em] text-primary mb-2">
-              LEGADO POSITIVO
-            </div>
+              <div className="text-[10px] font-bold tracking-widest text-primary mb-2">
+                LEGADO POSITIVO
+              </div>
             <h3 className="font-display text-3xl md:text-4xl mb-4">
-              HECHOS QUE <span className="text-primary">TRANSFORMARON</span> LA MOLINA
+              HECHOS QUE <span className="text-secondary">TRANSFORMARON</span> LA MOLINA
             </h3>
             <p className="text-sm md:text-base text-muted-foreground max-w-3xl mx-auto">
               La trayectoria de Perla Espinoza y su equipo de gestión municipal
@@ -494,8 +486,8 @@ export default function Noticias() {
               destacados para La Molina.
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 border-border shadow-card hover:shadow-elegant hover:-translate-y-1 transition-smooth group">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
+            <article className="min-w-0 rounded-lg border bg-card text-card-foreground p-5 shadow-card transition-smooth hover:-translate-y-1 hover:shadow-elegant border-border group sm:p-6">
               <div className="flex items-start justify-between mb-4">
                 <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-smooth">
                   <svg
@@ -526,8 +518,8 @@ export default function Noticias() {
                 anual y se sentaron las bases del modelo económico que ha
                 permitido el crecimiento sostenido dLa Molina durante décadas.
               </p>
-            </div>
-            <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 border-border shadow-card hover:shadow-elegant hover:-translate-y-1 transition-smooth group">
+            </article>
+            <article className="min-w-0 rounded-lg border bg-card text-card-foreground p-5 shadow-card transition-smooth hover:-translate-y-1 hover:shadow-elegant border-border group sm:p-6">
               <div className="flex items-start justify-between mb-4">
                 <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-smooth">
                   <svg
@@ -557,8 +549,8 @@ export default function Noticias() {
                 Luminoso y el MRTA, devolviendo la paz a millones de peruanos
                 tras años de terrorismo.
               </p>
-            </div>
-            <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 border-border shadow-card hover:shadow-elegant hover:-translate-y-1 transition-smooth group">
+            </article>
+            <article className="min-w-0 rounded-lg border bg-card text-card-foreground p-5 shadow-card transition-smooth hover:-translate-y-1 hover:shadow-elegant border-border group sm:p-6">
               <div className="flex items-start justify-between mb-4">
                 <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-smooth">
                   <svg
@@ -594,8 +586,8 @@ export default function Noticias() {
                 médicas, carreteras y agua potable que llegaron por primera vez
                 a comunidades alejadas.
               </p>
-            </div>
-            <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 border-border shadow-card hover:shadow-elegant hover:-translate-y-1 transition-smooth group">
+            </article>
+            <article className="min-w-0 rounded-lg border bg-card text-card-foreground p-5 shadow-card transition-smooth hover:-translate-y-1 hover:shadow-elegant border-border group sm:p-6">
               <div className="flex items-start justify-between mb-4">
                 <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-smooth">
                   <svg
@@ -627,8 +619,8 @@ export default function Noticias() {
                 atendieron a millones de niños y familias en situación de
                 pobreza.
               </p>
-            </div>
-            <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 border-border shadow-card hover:shadow-elegant hover:-translate-y-1 transition-smooth group">
+            </article>
+            <article className="min-w-0 rounded-lg border bg-card text-card-foreground p-5 shadow-card transition-smooth hover:-translate-y-1 hover:shadow-elegant border-border group sm:p-6">
               <div className="flex items-start justify-between mb-4">
                 <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-smooth">
                   <svg
@@ -662,8 +654,8 @@ export default function Noticias() {
                 años de conflictos limítrofes y abrió una era de integración con
                 nuestro vecino del norte.
               </p>
-            </div>
-            <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 border-border shadow-card hover:shadow-elegant hover:-translate-y-1 transition-smooth group">
+            </article>
+            <article className="min-w-0 rounded-lg border bg-card text-card-foreground p-5 shadow-card transition-smooth hover:-translate-y-1 hover:shadow-elegant border-border group sm:p-6">
               <div className="flex items-start justify-between mb-4">
                 <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-smooth">
                   <svg
@@ -694,10 +686,11 @@ export default function Noticias() {
                 inversión extranjera y posicionamiento dLa Molina como destino
                 confiable para los negocios.
               </p>
-            </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
+    </>
   );
 }

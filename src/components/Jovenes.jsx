@@ -1,13 +1,18 @@
-import React from "react";
+import React, { useState } from "react";
+import ModalSumate from "./ModalSumate";
 export default function Jovenes() {
+  const [modalOpen, setModalOpen] = useState(false);
+
   return (
+    <>
+      <ModalSumate isOpen={modalOpen} onClose={() => setModalOpen(false)} titulo="Quiero Reunirme" />
     <section
       id="jovenes"
       className="relative py-20 overflow-hidden bg-secondary text-white"
     >
       <div className="absolute inset-0">
         <img
-          src="./assets/jovenes-ea1gqzX9.webp"
+          src="/assets/jovenes-ea1gqzX9.webp"
           alt="Jóvenes simpatizantes de Movimiento Molinense"
           loading="lazy"
           width="1280"
@@ -25,7 +30,7 @@ export default function Jovenes() {
             </span>
           </div>
           <h3 className="font-display font-black text-4xl md:text-5xl lg:text-6xl leading-tight mb-5">
-            SUMATE A UNA <span className="text-primary">CAMPAÑA</span> VECINAL CON EXPERIENCIA
+            LOS <span className="text-primary">JOVENES</span> SON EL FUTURO DEL PERÚ
           </h3>
           <p className="text-lg text-white/85 mb-4 max-w-2xl">
             En Movimiento Molinense creemos que ningún cambio real es posible sin la
@@ -157,12 +162,9 @@ export default function Jovenes() {
           </div>
           <div className="flex flex-wrap gap-3">
             <button
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-bold uppercase tracking-wide ring-offset-background transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-gradient-cta text-white shadow-elegant hover:scale-[1.03] hover:shadow-glow h-14 rounded-md px-8 text-base"
+              className="inline-flex items-center justify-center gap-2 font-bold uppercase tracking-wide transition-smooth bg-gradient-cta text-white shadow-elegant hover:scale-[1.03] hover:shadow-glow h-14 rounded-md px-8 text-base"
               type="button"
-              aria-haspopup="dialog"
-              aria-expanded="false"
-              aria-controls="radix-:rd:"
-              data-state="closed"
+              onClick={() => setModalOpen(true)}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -249,5 +251,6 @@ export default function Jovenes() {
         </div>
       </div>
     </section>
+    </>
   );
 }

@@ -5,7 +5,7 @@ export default function Footer() {
       <div className="container mx-auto grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-3">
           <div className="mb-4">
-            <img src="./assets/LOGO-1.png" alt="MOVIMIENTO MOLINENSE" className="h-28 object-contain" />
+            <img src="/assets/LOGO-1.png" alt="MOVIMIENTO MOLINENSE" className="h-28 object-contain" width="112" height="112" />
           </div>
           <p className="text-sm text-white/85">
             Por una La Molina con orden, trabajo y futuro.
@@ -235,7 +235,7 @@ export default function Footer() {
                 <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
               </svg>{" "}
-              hola@fuerzapopular.com.pe
+              hola@movimientomolina.pe
             </li>
             <li className="flex gap-2">
               <svg
@@ -284,7 +284,7 @@ export default function Footer() {
       </div>
       <div className="container mx-auto mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row gap-4 items-center justify-between">
         <p className="text-xs text-white/75">
-          © 2026 Movimiento Molinense. Todos los derechos reservados.
+          Desarrollado por <strong>KEVIN AVALOS</strong> © 2026. Todos los derechos reservados.
         </p>
         <div className="flex gap-5 text-xs text-white/75">
           <a
@@ -313,14 +313,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="container mx-auto mt-6 pt-5 border-t border-white/5">
-        <div className="flex flex-col sm:flex-row gap-3 items-center justify-center text-center">
-          <p className="text-xs text-white/50">
-            Desarrollado por <strong>KEVIN AVALOS</strong> - Todos los derechos
-            reservados
-          </p>
-        </div>
-      </div>
+
     </footer>
   );
 }

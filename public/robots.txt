@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://woody-one.vercel.app/sitemap.xml

@@ -10,7 +10,7 @@ export default function Header() {
       <header className="fixed top-0 inset-x-0 z-50 transition-smooth bg-gradient-to-b from-secondary/80 to-transparent">
         <nav className="container mx-auto flex items-center justify-between py-4">
           <a href="#inicio" className="flex items-center">
-            <img src="./assets/LOGO-1.png" alt="MOVIMIENTO MOLINENSE" className="h-16 md:h-28 object-contain" />
+            <img src="/assets/LOGO-1.png" alt="MOVIMIENTO MOLINENSE" className="h-16 md:h-28 object-contain" width="112" height="112" />
           </a>
           <ul
             className={`lg:flex items-center gap-7 ${isMobileMenuOpen ? "flex flex-col absolute top-full left-0 w-full bg-background p-4 shadow-md" : "hidden"}`}

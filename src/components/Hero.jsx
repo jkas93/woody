@@ -1,84 +1,110 @@
-import React from "react";
+import React, { useState } from "react";
+import ModalSumate from "./ModalSumate";
+
 export default function Hero() {
+  const [modalOpen, setModalOpen] = useState(false);
   return (
-    <section
-      id="inicio"
-      className="relative min-h-screen flex items-center overflow-hidden bg-secondary"
-    >
-      <div className="absolute inset-0">
+    <>
+      <ModalSumate isOpen={modalOpen} onClose={() => setModalOpen(false)} titulo="Súmate al Equipo" />
+      <section
+        id="inicio"
+        className="bg-secondary relative min-h-screen overflow-hidden pt-24"
+      >
+      {/* Background crowd image faintly blended */}
+      <div className="absolute inset-0 z-0">
         <img
-          src="./assets/perla-espinoza-mitin-la-molina.webp"
-          alt="Perla Espinoza, candidata a la Alcaldía de La Molina en mitin de campaña"
+          src="/assets/perla-espinoza-mitin-la-molina.webp"
+          alt="Mitin de campaña"
           fetchpriority="high"
           decoding="async"
-          width="1920"
-          height="1080"
           className="w-full h-full object-cover object-center"
+          style={{ opacity: 0.25 }}
         />
-        <div className="absolute inset-0 bg-gradient-to-l from-secondary via-secondary/75 to-transparent"></div>
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-secondary via-secondary/60 to-transparent"></div>
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-secondary/70 to-transparent"></div>
-        <div className="absolute inset-0 bg-gradient-to-tr from-primary/15 via-transparent to-transparent mix-blend-overlay pointer-events-none"></div>
+        <div className="absolute inset-0" style={{ background: "linear-gradient(to right, #003c80 30%, rgba(0,60,128,0.6) 70%, rgba(0,60,128,0.2) 100%)" }}></div>
       </div>
-      <div className="container mx-auto relative z-10 pt-32 pb-16">
-        <div className="lg:max-w-2xl text-white animate-float-up">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="h-1 w-12 bg-primary"></div>
-            <span className="text-primary font-bold tracking-[0.3em] text-sm">
-              ALCALDESA 2026 — 2031
-            </span>
-          </div>
-          <h1 className="font-display font-black text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-2 drop-shadow-lg">
-            PERLA
-          </h1>
-          <div className="flex items-end gap-4 mb-6">
-            <h2 className="font-display font-black text-5xl md:text-7xl lg:text-8xl leading-[0.95] text-primary drop-shadow-lg">
-              ESPINOZA
-            </h2>
-            <div className="border-2 border-primary px-3 py-1 mb-2 hidden md:block">
-              <div className="font-display font-black text-primary text-xl leading-none">
-                20
-              </div>
-              <div className="font-display font-black text-primary text-xl leading-none">
-                26
-              </div>
+
+      {/* Two-column layout using explicit flex row */}
+      <div
+        className="relative z-10 w-full min-h-screen flex flex-row items-stretch"
+      >
+        {/* LEFT COLUMN — text + logo + buttons */}
+        <div
+          className="text-white w-full md:w-[52%] flex flex-col justify-center px-6 md:px-0"
+          style={{ paddingLeft: "clamp(1.5rem, 6%, 5rem)", paddingTop: "2rem", paddingBottom: "4rem" }}
+        >
+          <p
+            style={{ fontStyle: "italic", fontWeight: 900, letterSpacing: "0.2em", fontSize: "0.85rem", marginBottom: "1.5rem", textTransform: "uppercase", textShadow: "0 2px 4px rgba(0,0,0,0.4)" }}
+          >
+            ALCALDESA 2026 — 2031
+          </p>
+
+          <img
+            src="/assets/LOGO-1.png"
+            alt="Perla Espinoza Alcaldesa - La Molina"
+            style={{ maxWidth: "480px", width: "100%", marginBottom: "2rem", filter: "drop-shadow(0 8px 16px rgba(0,0,0,0.5))" }}
+          />
+
+          <h2
+            style={{ fontStyle: "italic", fontWeight: 900, fontSize: "clamp(1.3rem, 2.2vw, 2rem)", marginBottom: "1rem", lineHeight: 1.25, textShadow: "0 2px 4px rgba(0,0,0,0.4)", maxWidth: "500px" }}
+          >
+            La Molina vuelve al ORDEN, al TRABAJO y al FUTURO.
+          </h2>
+
+          <p
+            style={{ fontStyle: "italic", fontWeight: 700, fontSize: "clamp(0.85rem, 1.2vw, 1.1rem)", marginBottom: "2.5rem", lineHeight: 1.5, maxWidth: "480px", textShadow: "0 1px 3px rgba(0,0,0,0.3)" }}
+          >
+            Un país seguro, con empleo y oportunidades para todos. La experiencia y el liderazgo que La Molina necesita.
+          </p>
+
+          {/* Buttons row 1 */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", alignItems: "flex-start" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+              <a
+                href="#plan"
+                className="inline-flex items-center justify-center bg-primary text-white font-black not-italic uppercase tracking-[0.08em] text-[0.7rem] px-5 py-3 rounded-md shadow-[0_4px_15px_rgba(0,0,0,0.3)] no-underline whitespace-nowrap border-2 border-primary hover:bg-primary-deep transition-colors"
+              >
+                CONOCE EL PLAN DE GOBIERNO
+              </a>
+              <button
+                onClick={() => setModalOpen(true)}
+                className="inline-flex items-center justify-center bg-transparent text-white font-black not-italic uppercase tracking-[0.08em] text-[0.7rem] px-5 py-3 rounded-md text-center border-2 border-white/50 hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                SÚMATE AL EQUIPO
+              </button>
             </div>
-          </div>
-          <p className="text-2xl md:text-3xl font-display font-bold mb-3 max-w-2xl drop-shadow">
-            La Molina vuelve al <span className="text-primary">ORDEN</span>, al{" "}
-            <span className="text-primary">TRABAJO</span> y al{" "}
-            <span className="text-primary">FUTURO</span>.
-          </p>
-          <p className="text-base md:text-lg text-white/90 mb-8 max-w-xl">
-            Un país seguro, con empleo y oportunidades para todos. La
-            experiencia y el liderazgo que La Molina necesita.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="#plan"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-bold uppercase tracking-wide ring-offset-background transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-gradient-cta text-white shadow-elegant hover:scale-[1.03] hover:shadow-glow h-14 rounded-md px-8 text-base"
-            >
-              Conoce el Plan de Gobierno
-            </a>
-            <button
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-bold uppercase tracking-wide ring-offset-background transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border-2 border-white text-white bg-white/5 backdrop-blur-sm hover:bg-white hover:text-secondary h-14 rounded-md px-8 text-base"
-              type="button"
-              aria-haspopup="dialog"
-              aria-expanded="false"
-              aria-controls="radix-:r3:"
-              data-state="closed"
-            >
-              Únete al Movimiento
-            </button>
             <a
               href="#propuestas"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-bold uppercase tracking-wide ring-offset-background transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border-2 border-white text-white bg-white/5 backdrop-blur-sm hover:bg-white hover:text-secondary h-14 rounded-md px-8 text-base"
+              className="inline-flex items-center justify-center bg-transparent text-white font-black not-italic uppercase tracking-[0.08em] text-[0.7rem] px-5 py-3 rounded-md shadow-[0_4px_15px_rgba(0,0,0,0.2)] no-underline whitespace-nowrap border-2 border-[#009FE3] hover:bg-white/10 transition-colors"
             >
-              Ver Propuestas Clave
+              VER PROPUESTAS CLAVE
             </a>
           </div>
         </div>
+
+        {/* RIGHT COLUMN — candidate photo, hidden on mobile */}
+        <div
+          className="hidden md:flex"
+          style={{ width: "48%", alignItems: "flex-end", justifyContent: "center", overflow: "hidden", position: "relative" }}
+        >
+          <img
+            src="/assets/perla-espinoza-hero.webp"
+            alt="Perla Espinoza"
+            style={{
+              height: "105vh",
+              maxHeight: "none",
+              width: "auto",
+              objectFit: "contain",
+              objectPosition: "bottom center",
+              filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.6))",
+              display: "block",
+              marginBottom: "-2vh"
+            }}
+          />
+        </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 }
+
+

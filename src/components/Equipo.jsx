@@ -1,11 +1,12 @@
 import React from "react";
+import { Link } from "react-router-dom";
 export default function Equipo() {
   return (
-    <section className="py-20 bg-gradient-dark text-white">
+    <section className="py-20 bg-section-dark text-white">
       <div className="container mx-auto grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-7">
           <h3 className="font-display text-3xl md:text-4xl mb-8">
-            LOGROS <span className="text-primary">Y EXPERIENCIA</span>
+            LOGROS <span className="text-secondary">Y EXPERIENCIA</span>
           </h3>
           <div className="grid sm:grid-cols-2 gap-5">
             <div className="rounded-lg border shadow-sm bg-white/10 border-white/20 p-6 text-white transition-smooth hover:bg-white/15 hover:-translate-y-1 hover:border-primary/60 group">
@@ -120,17 +121,17 @@ export default function Equipo() {
           </div>
         </div>
         <div id="equipo" className="lg:col-span-5">
-          <div className="text-xs font-bold tracking-[0.25em] text-primary mb-2">
+          <div className="text-[10px] font-bold tracking-widest text-primary mb-2">
             FÓRMULA MUNICIPAL 2026
           </div>
           <h3 className="font-display text-3xl md:text-4xl mb-8">
-            NUESTROS <span className="text-primary">REGIDORES</span>
+            NUESTRO <span className="text-secondary">EQUIPO</span>
           </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            <a className="text-center group" href="/equipo/luis-galarreta">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <Link className="text-center group" to="/equipo/luis-galarreta">
               <div className="aspect-square rounded-xl overflow-hidden mb-3 ring-2 ring-white/10 group-hover:ring-primary transition-smooth">
                 <img
-                  src="./assets/galarreta-ZA0lvum_.webp"
+                  src="/assets/regidor.webp"
                   alt="Luis Galarreta Velarde"
                   loading="lazy"
                   className="w-full h-full object-cover object-top group-hover:scale-110 transition-smooth"
@@ -142,11 +143,11 @@ export default function Equipo() {
               <div className="text-xs text-primary mt-0.5">
                 1ra Vicepresidencia
               </div>
-            </a>
-            <a className="text-center group" href="/equipo/miguel-torres">
+            </Link>
+            <Link className="text-center group" to="/equipo/miguel-torres">
               <div className="aspect-square rounded-xl overflow-hidden mb-3 ring-2 ring-white/10 group-hover:ring-primary transition-smooth">
                 <img
-                  src="./assets/miki-torres-DeSIp2uF.webp"
+                  src="/assets/regidor.webp"
                   alt="Miguel Ángel Torres Morales"
                   loading="lazy"
                   className="w-full h-full object-cover object-top group-hover:scale-110 transition-smooth"
@@ -158,11 +159,11 @@ export default function Equipo() {
               <div className="text-xs text-primary mt-0.5">
                 2da Vicepresidencia
               </div>
-            </a>
-            <a className="text-center group" href="/equipo/martha-moyano">
+            </Link>
+            <Link className="text-center group" to="/equipo/martha-moyano">
               <div className="aspect-square rounded-xl overflow-hidden mb-3 ring-2 ring-white/10 group-hover:ring-primary transition-smooth">
                 <img
-                  src="./assets/moyano-1EuY5CB-.webp"
+                  src="/assets/regidor.webp"
                   alt="Martha Lupe Moyano Delgado"
                   loading="lazy"
                   className="w-full h-full object-cover object-top group-hover:scale-110 transition-smooth"
@@ -172,11 +173,11 @@ export default function Equipo() {
                 Martha Lupe Moyano Delgado
               </div>
               <div className="text-xs text-primary mt-0.5">Senado · Lima</div>
-            </a>
-            <a className="text-center group" href="/equipo/patricia-juarez">
+            </Link>
+            <Link className="text-center group" to="/equipo/patricia-juarez">
               <div className="aspect-square rounded-xl overflow-hidden mb-3 ring-2 ring-white/10 group-hover:ring-primary transition-smooth">
                 <img
-                  src="./assets/juarez-CTSHzoMb.webp"
+                  src="/assets/regidor.webp"
                   alt="Carmen Patricia Juárez Gallegos"
                   loading="lazy"
                   className="w-full h-full object-cover object-top group-hover:scale-110 transition-smooth"
@@ -186,11 +187,11 @@ export default function Equipo() {
                 Carmen Patricia Juárez Gallegos
               </div>
               <div className="text-xs text-primary mt-0.5">Senado · Lima</div>
-            </a>
-            <a className="text-center group" href="/equipo/alejandro-aguinaga">
+            </Link>
+            <Link className="text-center group" to="/equipo/alejandro-aguinaga">
               <div className="aspect-square rounded-xl overflow-hidden mb-3 ring-2 ring-white/10 group-hover:ring-primary transition-smooth">
                 <img
-                  src="./assets/aguinaga-DC75I2R1.webp"
+                  src="/assets/regidor.webp"
                   alt="Alejandro Aurelio Aguinaga Recuenco"
                   loading="lazy"
                   className="w-full h-full object-cover object-top group-hover:scale-110 transition-smooth"
@@ -202,11 +203,11 @@ export default function Equipo() {
               <div className="text-xs text-primary mt-0.5">
                 Senado · Lambayeque
               </div>
-            </a>
+            </Link>
           </div>
-          <a
+          <Link
             className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-bold uppercase tracking-wide ring-offset-background transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary-deep h-11 px-6 py-2 w-full mt-6"
-            href="/equipo"
+            to="/equipo"
           >
             Conoce a todo nuestro equipo{" "}
             <svg
@@ -223,7 +224,7 @@ export default function Equipo() {
             >
               <path d="m9 18 6-6-6-6"></path>
             </svg>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

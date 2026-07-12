@@ -1,14 +1,15 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function PlanGobierno() {
   const [activeTab, setActiveTab] = useState("seguridad");
   return (
     <>
       <section id="propuestas" className="py-20 bg-background">
-        <div className="container mx-auto grid lg:grid-cols-12 gap-12">
+        <div className="container mx-auto grid lg:grid-cols-12 gap-12" >
           <div className="lg:col-span-4">
             <img
-              src="./assets/perla-espinoza-alcaldesa-la-molina.webp"
+              src="/assets/perla-espinoza-alcaldesa-la-molina.webp"
               alt="Retrato de Perla Espinoza, futura Alcaldesa de La Molina"
               loading="lazy"
               width="400"
@@ -18,7 +19,7 @@ export default function PlanGobierno() {
             <div className="text-sm font-bold tracking-widest text-muted-foreground mb-2">
               ¿QUIÉN ES
             </div>
-            <h3 className="font-display text-3xl text-primary mb-5">
+            <h3 className="font-display text-3xl text-primary mb-5 text-secondary">
               PERLA ESPINOZA?
             </h3>
             <div className="space-y-3 text-muted-foreground">
@@ -38,9 +39,9 @@ export default function PlanGobierno() {
                 esperanza.
               </p>
             </div>
-            <a
+            <Link
               className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-bold uppercase tracking-wide ring-offset-background transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary-deep h-14 rounded-md px-8 text-base mt-6"
-              href="/keiko"
+              to="/perla-espinoza"
             >
               Conoce más sobre Perla{" "}
               <svg
@@ -58,7 +59,7 @@ export default function PlanGobierno() {
                 <path d="M5 12h14"></path>
                 <path d="m12 5 7 7-7 7"></path>
               </svg>
-            </a>
+            </Link>
           </div>
           <div id="plan" className="lg:col-span-8">
             <div className="mb-6">
@@ -66,7 +67,7 @@ export default function PlanGobierno() {
                 NUESTRO PLAN DE GOBIERNO
               </div>
               <h3 className="font-display text-3xl md:text-4xl">
-                2026 — <span className="text-primary">2031</span>
+                2026 — <span className="text-secondary">2031</span>
               </h3>
             </div>
             <div dir="ltr" data-orientation="horizontal" className="w-full">
@@ -81,11 +82,12 @@ export default function PlanGobierno() {
                 <button
                   type="button"
                   role="tab"
-                  aria-selected="true"
+                  aria-selected={activeTab === "seguridad"}
                   aria-controls="radix-:r6:-content-seguridad"
-                  data-state="active"
+                  data-state={activeTab === "seguridad" ? "active" : "inactive"}
+                  onClick={() => setActiveTab("seguridad")}
                   id="radix-:r6:-trigger-seguridad"
-                  className="inline-flex items-center justify-center whitespace-nowrap px-3 ring-offset-background transition-all data-[state=active]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 min-w-[110px] gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-md py-3 text-xs font-bold uppercase tracking-wider"
+                  className={`inline-flex items-center justify-center whitespace-nowrap px-3 ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 min-w-[110px] gap-2 rounded-md py-3 text-xs font-bold uppercase tracking-wider ${activeTab === "seguridad" ? "bg-secondary text-secondary-foreground shadow-sm" : "hover:bg-muted hover:text-muted-foreground"}`}
                   tabindex="-1"
                   data-orientation="horizontal"
                   data-radix-collection-item=""
@@ -109,11 +111,12 @@ export default function PlanGobierno() {
                 <button
                   type="button"
                   role="tab"
-                  aria-selected="false"
+                  aria-selected={activeTab === "economia"}
                   aria-controls="radix-:r6:-content-economia"
-                  data-state="inactive"
+                  data-state={activeTab === "economia" ? "active" : "inactive"}
+                  onClick={() => setActiveTab("economia")}
                   id="radix-:r6:-trigger-economia"
-                  className="inline-flex items-center justify-center whitespace-nowrap px-3 ring-offset-background transition-all data-[state=active]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 min-w-[110px] gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-md py-3 text-xs font-bold uppercase tracking-wider"
+                  className={`inline-flex items-center justify-center whitespace-nowrap px-3 ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 min-w-[110px] gap-2 rounded-md py-3 text-xs font-bold uppercase tracking-wider ${activeTab === "economia" ? "bg-secondary text-secondary-foreground shadow-sm" : "hover:bg-muted hover:text-muted-foreground"}`}
                   tabindex="-1"
                   data-orientation="horizontal"
                   data-radix-collection-item=""
@@ -138,11 +141,12 @@ export default function PlanGobierno() {
                 <button
                   type="button"
                   role="tab"
-                  aria-selected="false"
+                  aria-selected={activeTab === "educacion"}
                   aria-controls="radix-:r6:-content-educacion"
-                  data-state="inactive"
+                  data-state={activeTab === "educacion" ? "active" : "inactive"}
+                  onClick={() => setActiveTab("educacion")}
                   id="radix-:r6:-trigger-educacion"
-                  className="inline-flex items-center justify-center whitespace-nowrap px-3 ring-offset-background transition-all data-[state=active]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 min-w-[110px] gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-md py-3 text-xs font-bold uppercase tracking-wider"
+                  className={`inline-flex items-center justify-center whitespace-nowrap px-3 ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 min-w-[110px] gap-2 rounded-md py-3 text-xs font-bold uppercase tracking-wider ${activeTab === "educacion" ? "bg-secondary text-secondary-foreground shadow-sm" : "hover:bg-muted hover:text-muted-foreground"}`}
                   tabindex="-1"
                   data-orientation="horizontal"
                   data-radix-collection-item=""
@@ -168,11 +172,12 @@ export default function PlanGobierno() {
                 <button
                   type="button"
                   role="tab"
-                  aria-selected="false"
+                  aria-selected={activeTab === "anticorrupcion"}
                   aria-controls="radix-:r6:-content-anticorrupcion"
-                  data-state="inactive"
+                  data-state={activeTab === "anticorrupcion" ? "active" : "inactive"}
+                  onClick={() => setActiveTab("anticorrupcion")}
                   id="radix-:r6:-trigger-anticorrupcion"
-                  className="inline-flex items-center justify-center whitespace-nowrap px-3 ring-offset-background transition-all data-[state=active]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 min-w-[110px] gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-md py-3 text-xs font-bold uppercase tracking-wider"
+                  className={`inline-flex items-center justify-center whitespace-nowrap px-3 ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 min-w-[110px] gap-2 rounded-md py-3 text-xs font-bold uppercase tracking-wider ${activeTab === "anticorrupcion" ? "bg-secondary text-secondary-foreground shadow-sm" : "hover:bg-muted hover:text-muted-foreground"}`}
                   tabindex="-1"
                   data-orientation="horizontal"
                   data-radix-collection-item=""
@@ -200,11 +205,12 @@ export default function PlanGobierno() {
                 <button
                   type="button"
                   role="tab"
-                  aria-selected="false"
+                  aria-selected={activeTab === "salud"}
                   aria-controls="radix-:r6:-content-salud"
-                  data-state="inactive"
+                  data-state={activeTab === "salud" ? "active" : "inactive"}
+                  onClick={() => setActiveTab("salud")}
                   id="radix-:r6:-trigger-salud"
-                  className="inline-flex items-center justify-center whitespace-nowrap px-3 ring-offset-background transition-all data-[state=active]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 min-w-[110px] gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-md py-3 text-xs font-bold uppercase tracking-wider"
+                  className={`inline-flex items-center justify-center whitespace-nowrap px-3 ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 min-w-[110px] gap-2 rounded-md py-3 text-xs font-bold uppercase tracking-wider ${activeTab === "salud" ? "bg-secondary text-secondary-foreground shadow-sm" : "hover:bg-muted hover:text-muted-foreground"}`}
                   tabindex="-1"
                   data-orientation="horizontal"
                   data-radix-collection-item=""
@@ -229,11 +235,12 @@ export default function PlanGobierno() {
                 <button
                   type="button"
                   role="tab"
-                  aria-selected="false"
+                  aria-selected={activeTab === "infraestructura"}
                   aria-controls="radix-:r6:-content-infraestructura"
-                  data-state="inactive"
+                  data-state={activeTab === "infraestructura" ? "active" : "inactive"}
+                  onClick={() => setActiveTab("infraestructura")}
                   id="radix-:r6:-trigger-infraestructura"
-                  className="inline-flex items-center justify-center whitespace-nowrap px-3 ring-offset-background transition-all data-[state=active]:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 min-w-[110px] gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-md py-3 text-xs font-bold uppercase tracking-wider"
+                  className={`inline-flex items-center justify-center whitespace-nowrap px-3 ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 min-w-[110px] gap-2 rounded-md py-3 text-xs font-bold uppercase tracking-wider ${activeTab === "infraestructura" ? "bg-secondary text-secondary-foreground shadow-sm" : "hover:bg-muted hover:text-muted-foreground"}`}
                   tabindex="-1"
                   data-orientation="horizontal"
                   data-radix-collection-item=""
@@ -262,10 +269,11 @@ export default function PlanGobierno() {
                 </button>
               </div>
               <div
-                data-state="active"
+                data-state={activeTab === "seguridad" ? "active" : "inactive"}
                 data-orientation="horizontal"
                 role="tabpanel"
                 aria-labelledby="radix-:r6:-trigger-seguridad"
+                hidden={activeTab !== "seguridad"}
                 id="radix-:r6:-content-seguridad"
                 tabindex="0"
                 className="ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 mt-6"
@@ -274,14 +282,14 @@ export default function PlanGobierno() {
                 <div className="grid md:grid-cols-2 gap-6 items-stretch">
                   <div className="rounded-xl overflow-hidden shadow-card aspect-[4/3]">
                     <img
-                      src="./assets/seguridad-CugUEK5Y.webp"
+                      src="/assets/seguridad-CugUEK5Y.webp"
                       alt="SEGURIDAD TOTAL"
                       loading="lazy"
                       className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="flex flex-col">
-                    <h4 className="font-display text-xl text-primary mb-4">
+                    <h4 className="font-display text-xl mb-4 text-secondary">
                       SEGURIDAD TOTAL
                     </h4>
                     <ul className="space-y-3 mb-5">
@@ -369,8 +377,8 @@ export default function PlanGobierno() {
                         </span>
                       </li>
                     </ul>
-                    <div className="mt-auto p-5 rounded-lg bg-accent border-l-4 border-primary">
-                      <p className="text-sm italic text-accent-foreground font-semibold">
+                    <div className="mt-auto p-5 rounded-lg border-l-4 border-l-secondary" style={{background: '#eef3fb'}}>
+                      <p className="text-sm italic font-semibold text-secondary">
                         "una La Molina sin miedo, donde tu familia pueda vivir segura
                         y en paz."
                       </p>
@@ -379,55 +387,250 @@ export default function PlanGobierno() {
                 </div>
               </div>
               <div
-                data-state="inactive"
+                data-state={activeTab === "economia" ? "active" : "inactive"}
                 data-orientation="horizontal"
                 role="tabpanel"
                 aria-labelledby="radix-:r6:-trigger-economia"
-                hidden=""
+                hidden={activeTab !== "economia"}
                 id="radix-:r6:-content-economia"
                 tabindex="0"
                 className="ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 mt-6"
-              ></div>
+              >
+                <div className="grid md:grid-cols-2 gap-6 items-stretch">
+                  <div className="rounded-xl overflow-hidden shadow-card aspect-[4/3]">
+                    <img
+                      src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800"
+                      alt="ECONOMÍA FUERTE"
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col">
+                    <h4 className="font-display text-xl mb-4 text-secondary">
+                      ECONOMÍA FUERTE
+                    </h4>
+                    <ul className="space-y-3 mb-5">
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Generación masiva de empleo formal y reducción de la pobreza.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Estabilidad macroeconómica y respeto al modelo de mercado.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Apoyo a emprendedores, MYPES y pequeños comerciantes.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Atracción de inversión privada nacional y extranjera.</span>
+                      </li>
+                    </ul>
+                    <div className="mt-auto p-5 rounded-lg border-l-4 border-l-secondary" style={{background: '#eef3fb'}}>
+                      <p className="text-sm italic font-semibold text-secondary">
+                        "Trabajo para progresar. Oportunidades para todos los peruanos."
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <div
-                data-state="inactive"
+                data-state={activeTab === "educacion" ? "active" : "inactive"}
                 data-orientation="horizontal"
                 role="tabpanel"
                 aria-labelledby="radix-:r6:-trigger-educacion"
-                hidden=""
+                hidden={activeTab !== "educacion"}
                 id="radix-:r6:-content-educacion"
                 tabindex="0"
                 className="ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 mt-6"
-              ></div>
+              >
+                <div className="grid md:grid-cols-2 gap-6 items-stretch">
+                  <div className="rounded-xl overflow-hidden shadow-card aspect-[4/3]">
+                    <img
+                      src="https://images.unsplash.com/photo-1427504494785-319ce8372355?auto=format&fit=crop&q=80&w=800"
+                      alt="REVOLUCIÓN EDUCATIVA"
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col">
+                    <h4 className="font-display text-xl mb-4 text-secondary">
+                      REVOLUCIÓN EDUCATIVA
+                    </h4>
+                    <ul className="space-y-3 mb-5">
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Construcción de 2,000 colegios modernos en todo el Perú.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Reforma educativa con enfoque en calidad y tecnología.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Becas y programas de capacitación técnica para jóvenes.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Maestros mejor preparados y mejor remunerados.</span>
+                      </li>
+                    </ul>
+                    <div className="mt-auto p-5 rounded-lg border-l-4 border-l-secondary" style={{background: '#eef3fb'}}>
+                      <p className="text-sm italic font-semibold text-secondary">
+                        "Educación de calidad: la mejor herencia para nuestros hijos."
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <div
-                data-state="inactive"
+                data-state={activeTab === "anticorrupcion" ? "active" : "inactive"}
                 data-orientation="horizontal"
                 role="tabpanel"
                 aria-labelledby="radix-:r6:-trigger-anticorrupcion"
-                hidden=""
+                hidden={activeTab !== "anticorrupcion"}
                 id="radix-:r6:-content-anticorrupcion"
                 tabindex="0"
                 className="ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 mt-6"
-              ></div>
+              >
+                <div className="grid md:grid-cols-2 gap-6 items-stretch">
+                  <div className="rounded-xl overflow-hidden shadow-card aspect-[4/3]">
+                    <img
+                      src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=800"
+                      alt="SHOCK ANTICORRUPCIÓN"
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col">
+                    <h4 className="font-display text-xl mb-4 text-secondary">
+                      SHOCK ANTICORRUPCIÓN
+                    </h4>
+                    <ul className="space-y-3 mb-5">
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Digitalización total del Estado para eliminar trámites corruptos.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Control y trazabilidad de todos los procesos públicos.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Transparencia total en compras y licitaciones del Estado.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Sanciones ejemplares contra funcionarios corruptos.</span>
+                      </li>
+                    </ul>
+                    <div className="mt-auto p-5 rounded-lg border-l-4 border-l-secondary" style={{background: '#eef3fb'}}>
+                      <p className="text-sm italic font-semibold text-secondary">
+                        "Cero tolerancia. Cero corrupción. Cero impunidad."
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <div
-                data-state="inactive"
+                data-state={activeTab === "salud" ? "active" : "inactive"}
                 data-orientation="horizontal"
                 role="tabpanel"
                 aria-labelledby="radix-:r6:-trigger-salud"
-                hidden=""
+                hidden={activeTab !== "salud"}
                 id="radix-:r6:-content-salud"
                 tabindex="0"
                 className="ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 mt-6"
-              ></div>
+              >
+                <div className="grid md:grid-cols-2 gap-6 items-stretch">
+                  <div className="rounded-xl overflow-hidden shadow-card aspect-[4/3]">
+                    <img
+                      src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800"
+                      alt="SALUD PARA TODOS"
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col">
+                    <h4 className="font-display text-xl mb-4 text-secondary">
+                      SALUD PARA TODOS
+                    </h4>
+                    <ul className="space-y-3 mb-5">
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Acceso universal a servicios de salud de calidad.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Modernización de hospitales y postas en todo el país.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Medicamentos a precio justo y disponibilidad garantizada.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Prevención y atención primaria fortalecida.</span>
+                      </li>
+                    </ul>
+                    <div className="mt-auto p-5 rounded-lg border-l-4 border-l-secondary" style={{background: '#eef3fb'}}>
+                      <p className="text-sm italic font-semibold text-secondary">
+                        "Salud digna es un derecho, no un privilegio."
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <div
-                data-state="inactive"
+                data-state={activeTab === "infraestructura" ? "active" : "inactive"}
                 data-orientation="horizontal"
                 role="tabpanel"
                 aria-labelledby="radix-:r6:-trigger-infraestructura"
-                hidden=""
+                hidden={activeTab !== "infraestructura"}
                 id="radix-:r6:-content-infraestructura"
                 tabindex="0"
                 className="ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 mt-6"
-              ></div>
+              >
+                <div className="grid md:grid-cols-2 gap-6 items-stretch">
+                  <div className="rounded-xl overflow-hidden shadow-card aspect-[4/3]">
+                    <img
+                      src="https://images.unsplash.com/photo-1545648811-0e70404a373b?auto=format&fit=crop&q=80&w=800"
+                      alt="PERÚ CONECTADO"
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col">
+                    <h4 className="font-display text-xl mb-4 text-secondary">
+                      PERÚ CONECTADO
+                    </h4>
+                    <ul className="space-y-3 mb-5">
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Carreteras, puertos y aeropuertos modernos en todas las regiones.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Agua potable y saneamiento para los sectores más vulnerables.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Internet de alta velocidad para conectar al Perú profundo.</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-circle-check w-5 h-5 text-primary shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <span className="text-sm text-muted-foreground">Vivienda digna y proyectos de desarrollo urbano.</span>
+                      </li>
+                    </ul>
+                    <div className="mt-auto p-5 rounded-lg border-l-4 border-l-secondary" style={{background: '#eef3fb'}}>
+                      <p className="text-sm italic font-semibold text-secondary">
+                        "Un Perú conectado es un Perú con oportunidades."
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
