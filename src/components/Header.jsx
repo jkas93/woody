@@ -12,13 +12,26 @@ export default function Header() {
           <a href="#inicio" className="flex items-center">
             <img src="/assets/LOGO-1.png" alt="MOVIMIENTO MOLINENSE" className="h-16 md:h-28 object-contain" width="112" height="112" />
           </a>
+          {isMobileMenuOpen && (
+            <button
+              type="button"
+              aria-label="Cerrar menú"
+              className="fixed inset-0 z-40 bg-black/45 lg:hidden"
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
+          )}
           <ul
-            className={`lg:flex items-center gap-7 ${isMobileMenuOpen ? "flex flex-col absolute top-full left-0 w-full bg-background p-4 shadow-md" : "hidden"}`}
+            id="mobile-navigation"
+            className={`lg:flex items-center gap-7 ${isMobileMenuOpen ? "fixed right-3 top-20 z-50 flex max-h-[calc(100dvh-6rem)] w-[min(76vw,300px)] flex-col items-stretch gap-0.5 overflow-y-auto rounded-2xl border border-border border-t-4 border-t-primary bg-background p-3 shadow-elegant lg:static lg:max-h-none lg:w-auto lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0" : "hidden"}`}
           >
+            <li className="mb-1 border-b border-border px-3 pb-2 font-display text-[0.65rem] font-extrabold tracking-[0.18em] text-secondary lg:hidden">
+              NAVEGACIÓN
+            </li>
             <li>
               <a
                 href="#inicio"
-                className="text-white/90 hover:text-primary text-xs font-bold tracking-wider transition-smooth"
+                className="block rounded-lg px-3 py-2.5 text-xs font-bold tracking-wider text-secondary transition-smooth hover:bg-muted hover:text-primary lg:rounded-none lg:p-0 lg:text-xs lg:text-white/90 lg:hover:bg-transparent"
+                onClick={() => setIsMobileMenuOpen(false)}
               >
                 INICIO
               </a>
@@ -26,7 +39,8 @@ export default function Header() {
             <li>
               <a
                 href="#plan"
-                className="text-white/90 hover:text-primary text-xs font-bold tracking-wider transition-smooth"
+                className="block rounded-lg px-3 py-2.5 text-xs font-bold tracking-wider text-secondary transition-smooth hover:bg-muted hover:text-primary lg:rounded-none lg:p-0 lg:text-xs lg:text-white/90 lg:hover:bg-transparent"
+                onClick={() => setIsMobileMenuOpen(false)}
               >
                 PLAN DE GOBIERNO
               </a>
@@ -34,7 +48,8 @@ export default function Header() {
             <li>
               <a
                 href="#propuestas"
-                className="text-white/90 hover:text-primary text-xs font-bold tracking-wider transition-smooth"
+                className="block rounded-lg px-3 py-2.5 text-xs font-bold tracking-wider text-secondary transition-smooth hover:bg-muted hover:text-primary lg:rounded-none lg:p-0 lg:text-xs lg:text-white/90 lg:hover:bg-transparent"
+                onClick={() => setIsMobileMenuOpen(false)}
               >
                 PROPUESTAS
               </a>
@@ -42,7 +57,8 @@ export default function Header() {
             <li>
               <a
                 href="#equipo"
-                className="text-white/90 hover:text-primary text-xs font-bold tracking-wider transition-smooth"
+                className="block rounded-lg px-3 py-2.5 text-xs font-bold tracking-wider text-secondary transition-smooth hover:bg-muted hover:text-primary lg:rounded-none lg:p-0 lg:text-xs lg:text-white/90 lg:hover:bg-transparent"
+                onClick={() => setIsMobileMenuOpen(false)}
               >
                 EQUIPO
               </a>
@@ -50,7 +66,8 @@ export default function Header() {
             <li>
               <a
                 href="#jovenes"
-                className="text-white/90 hover:text-primary text-xs font-bold tracking-wider transition-smooth"
+                className="block rounded-lg px-3 py-2.5 text-xs font-bold tracking-wider text-secondary transition-smooth hover:bg-muted hover:text-primary lg:rounded-none lg:p-0 lg:text-xs lg:text-white/90 lg:hover:bg-transparent"
+                onClick={() => setIsMobileMenuOpen(false)}
               >
                 JÓVENES
               </a>
@@ -58,7 +75,8 @@ export default function Header() {
             <li>
               <a
                 href="#noticias"
-                className="text-white/90 hover:text-primary text-xs font-bold tracking-wider transition-smooth"
+                className="block rounded-lg px-3 py-2.5 text-xs font-bold tracking-wider text-secondary transition-smooth hover:bg-muted hover:text-primary lg:rounded-none lg:p-0 lg:text-xs lg:text-white/90 lg:hover:bg-transparent"
+                onClick={() => setIsMobileMenuOpen(false)}
               >
                 NOTICIAS
               </a>
@@ -66,7 +84,8 @@ export default function Header() {
             <li>
               <a
                 href="#unete"
-                className="text-white/90 hover:text-primary text-xs font-bold tracking-wider transition-smooth"
+                className="block rounded-lg px-3 py-2.5 text-xs font-bold tracking-wider text-secondary transition-smooth hover:bg-muted hover:text-primary lg:rounded-none lg:p-0 lg:text-xs lg:text-white/90 lg:hover:bg-transparent"
+                onClick={() => setIsMobileMenuOpen(false)}
               >
                 ÚNETE
               </a>
@@ -74,7 +93,8 @@ export default function Header() {
             <li>
               <a
                 href="#contacto"
-                className="text-white/90 hover:text-primary text-xs font-bold tracking-wider transition-smooth"
+                className="block rounded-lg px-3 py-2.5 text-xs font-bold tracking-wider text-secondary transition-smooth hover:bg-muted hover:text-primary lg:rounded-none lg:p-0 lg:text-xs lg:text-white/90 lg:hover:bg-transparent"
+                onClick={() => setIsMobileMenuOpen(false)}
               >
                 CONTACTO
               </a>
@@ -107,9 +127,11 @@ export default function Header() {
               DONA
             </button>
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden text-white"
+              onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-secondary/90 text-white shadow-card transition-smooth hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:hidden"
               aria-label="Menú"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
